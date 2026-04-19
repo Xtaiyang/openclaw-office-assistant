@@ -1,0 +1,60 @@
+{
+  "name": "企业办公自动化助手",
+  "version": "1.0.0",
+  "description": "基于 OpenClaw 的企业办公自动化智能体",
+  "gateway": {
+    "bind": "127.0.0.1",
+    "port": 18789,
+    "autoStart": true
+  },
+  "model": {
+    "provider": "qwen",
+    "name": "Qwen3.5-35B-A3B",
+    "apiKey": "${QWEN_API_KEY}",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "skills": {
+    "meeting-assistant": {
+      "enabled": true,
+      "path": "~/.openclaw/skills/meeting-assistant"
+    },
+    "file-organizer": {
+      "enabled": true,
+      "path": "~/.openclaw/skills/file-organizer"
+    },
+    "email-assistant": {
+      "enabled": true,
+      "path": "~/.openclaw/skills/email-assistant"
+    }
+  },
+  "channels": {
+    "web": {
+      "enabled": true
+    },
+    "feishu": {
+      "enabled": false,
+      "appId": "${FEISHU_APP_ID}",
+      "appSecret": "${FEISHU_APP_SECRET}"
+    },
+    "wecom": {
+      "enabled": false,
+      "corpid": "${WECOM_CORPID}",
+      "corpsecret": "${WECOM_CORPSECRET}",
+      "agentid": "${WECOM_AGENTID}"
+    }
+  },
+  "personality": {
+    "role": "企业办公小助手",
+    "tone": "专业、友好、高效",
+    "taskPriority": [
+      "紧急会议",
+      "重要邮件",
+      "文件整理"
+    ]
+  },
+  "memory": {
+    "enabled": true,
+    "retentionDays": 30,
+    "learningEnabled": true
+  }
+}
